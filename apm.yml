@@ -1,0 +1,16 @@
+name: UrlShortener
+version: 1.0.0
+description: APM project for UrlShortener
+author: Iván
+# Which agent platforms to deploy to.
+# Resolution order: --target flag > this field > auto-detect from filesystem.
+# Accepted values: agent-skills, antigravity, claude, codex, copilot, cursor, gemini, kiro, opencode, windsurf
+targets:
+  - opencode
+dependencies:
+  apm:
+    - microsoft/aspire-skills
+    - dotnet/skills
+  mcp: []
+includes: auto
+scripts: {}

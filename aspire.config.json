@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "UrlShortener.AppHost/UrlShortener.AppHost.csproj"
+  }
+}
