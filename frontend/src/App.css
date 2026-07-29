@@ -610,6 +610,128 @@
   }
 }
 
+.shortener-section {
+  animation: fadeInUp 0.6s ease-out;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.section-description {
+  margin: 0.5rem 0 0;
+  color: var(--text-tertiary);
+  line-height: 1.65;
+}
+
+.shortener-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.input-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.url-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  padding: 1rem 1rem;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.url-input:focus {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
+  border-color: rgba(167, 139, 250, 0.8);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.primary-button,
+.copy-button {
+  border: none;
+  border-radius: 0.75rem;
+  padding: 1rem 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  background: linear-gradient(135deg, var(--accent-gradient-start) 0%, var(--accent-gradient-end) 100%);
+  color: white;
+  min-width: 170px;
+}
+
+.primary-button:hover,
+.copy-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(124, 146, 245, 0.24);
+}
+
+.primary-button:disabled,
+.copy-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.short-url-panel {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.short-url-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-tertiary);
+  font-weight: 700;
+}
+
+.short-url-output {
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  padding: 0.95rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.copy-button {
+  justify-self: start;
+}
+
+@media (max-width: 720px) {
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+
+  .primary-button,
+  .copy-button {
+    width: 100%;
+    min-width: auto;
+  }
+}
+
 /* Footer */
 .app-footer {
   padding: 1.5rem 0;
