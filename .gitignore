@@ -1,5 +1,9 @@
 
 # APM dependencies
 apm_modules/
-/.agents/skills
+/.agents
 /.vs
+/UrlShortener.AppHost/bin
+/UrlShortener.AppHost/obj
+/UrlShortener.Server/bin
+/UrlShortener.Server/obj
