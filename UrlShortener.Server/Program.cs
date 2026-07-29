@@ -1,3 +1,5 @@
+using UrlShortener.Server.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add service defaults & Aspire client integrations.
@@ -21,9 +23,10 @@ if (app.Environment.IsDevelopment())
 
 
 var api = app.MapGroup("/api");
-api.MapPost("shorten", () =>
+api.MapPost("shorten", (string url) =>
 {
-    return Results.Ok(new { ShortUrl = "https://short.url/abc123" });
+    var shortUrl = UrlHasher.Generate7CharHash(url);
+    return Results.Ok(new { ShortUrl = shortUrl });
 })
 .WithName("PostShorten");
 

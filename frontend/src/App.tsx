@@ -27,12 +27,8 @@ function App() {
     setCopied(false);
 
     try {
-      const response = await fetch("/api/shorten", {
+      const response = await fetch(`/api/shorten?url=${encodeURIComponent(trimmedUrl)}`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ url: trimmedUrl }),
       });
 
       if (!response.ok) {
@@ -40,11 +36,14 @@ function App() {
       }
 
       const data = await response.json();
-      const generatedUrl = typeof data.shortUrl === 'string' ? data.shortUrl : data.url;
+      const hash = typeof data.shortUrl === 'string' ? data.shortUrl : data.url;
 
-      if (!generatedUrl) {
+      if (!hash) {
         throw new Error('Invalid response from API');
       }
+
+      const currentDomain = window.location.origin;
+      const generatedUrl = `${currentDomain}/${hash}`;
 
       setShortUrl(generatedUrl);
     } catch (err) {
