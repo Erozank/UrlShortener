@@ -7,3 +7,4 @@ apm_modules/
 /UrlShortener.AppHost/obj
 /UrlShortener.Server/bin
 /UrlShortener.Server/obj
+/frontend/obj

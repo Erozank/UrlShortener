@@ -1,3 +1,4 @@
+using Cassandra;
 using UrlShortener.Server.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +11,25 @@ builder.Services.AddProblemDetails();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddSingleton<ICluster>(sp => {
+    return Cluster.Builder().AddContactPoint(builder.Configuration["ScyllaDB:Host"])
+                    .WithPort(int.Parse(builder.Configuration["ScyllaDB:Port"]))
+                    .Build();
+});
+builder.Services.AddSingleton<Cassandra.ISession>(sp => {
+    var cluster = sp.GetRequiredService<ICluster>();
+    try
+    {
+        return cluster.Connect();
+    }
+    catch (Exception ex)
+    {
+        var logger = sp.GetRequiredService<ILogger<Program>>();
+        logger.LogCritical(ex, "Failed to connect to ScyllaDB");
+        throw;
+    }
+});
 
 var app = builder.Build();
 
@@ -36,7 +56,3 @@ app.UseFileServer();
 
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}

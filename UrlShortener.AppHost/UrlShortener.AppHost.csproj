@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.2.4">
+<Project Sdk="Aspire.AppHost.Sdk/13.4.6">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -13,6 +13,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.JavaScript" Version="13.2.4" />
+    <PackageReference Include="Aspire.Hosting.JavaScript" Version="13.4.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="scylla-config\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\ScalableChat\ScalableChat.AppHost\scylla-config\entrypoint.sh" Link="scylla-config\entrypoint.sh" />
+    <None Include="..\..\ScalableChat\ScalableChat.AppHost\scylla-config\init.cql" Link="scylla-config\init.cql" />
   </ItemGroup>
 </Project>
