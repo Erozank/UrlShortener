@@ -1,10 +1,13 @@
 using Cassandra;
+using UrlShortener.Server.Repository;
 using UrlShortener.Server.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add service defaults & Aspire client integrations.
 builder.AddServiceDefaults();
+
+builder.AddRedisClient(connectionName: "bloom-filter");
 
 // Add services to the container.
 builder.Services.AddProblemDetails();
@@ -31,6 +34,12 @@ builder.Services.AddSingleton<Cassandra.ISession>(sp => {
     }
 });
 
+builder.Services.AddScoped<IUrlRepository, UrlRepository>();
+builder.Services.AddScoped<IRedisBloomService, RedisBloomService>();
+builder.Services.AddScoped<IUrlManagerService, UrlManagerService>();
+
+builder.Services.AddHostedService<RedisBloomInitializerHostedService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -43,9 +52,9 @@ if (app.Environment.IsDevelopment())
 
 
 var api = app.MapGroup("/api");
-api.MapPost("shorten", (string url) =>
+api.MapPost("shorten", async (IUrlManagerService urlManagerServices, string url) =>
 {
-    var shortUrl = UrlHasher.Generate7CharHash(url);
+    var shortUrl = await urlManagerServices.ShortenUrlAsync(url);
     return Results.Ok(new { ShortUrl = shortUrl });
 })
 .WithName("PostShorten");

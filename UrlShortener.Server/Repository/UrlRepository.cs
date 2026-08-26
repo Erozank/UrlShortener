@@ -1,9 +1,6 @@
-﻿using System;
-
-
-namespace UrlShortener.Server.Repository
+﻿namespace UrlShortener.Server.Repository
 {
-    public class UrlRepository
+    public class UrlRepository : IUrlRepository
     {
         private readonly Cassandra.ISession _session;
 
@@ -12,7 +9,7 @@ namespace UrlShortener.Server.Repository
             _session = session;
         }
 
-        public async Task AddUrl(string originalUrlHash, string originalUrl, string shortHash)
+        public async Task AddUrlAsync(string originalUrl, string shortHash)
         {
             var now = DateTimeOffset.UtcNow;
 
@@ -25,18 +22,11 @@ namespace UrlShortener.Server.Repository
             batch.Add(_session.Prepare(insertByHashQuery)
                 .Bind(shortHash, originalUrl, now));
 
-            // Prepare insert for urls_by_original_url table
-            var insertByOriginalUrlQuery = @"INSERT INTO url_shortener.urls_by_original_url 
-                (original_url_hash, original_url, short_hash) 
-                VALUES (?, ?, ?)";
-            batch.Add(_session.Prepare(insertByOriginalUrlQuery)
-                .Bind(originalUrlHash, originalUrl, shortHash));
-
             // Execute batch
             await _session.ExecuteAsync(batch);
         }
 
-        public async Task<string?> GetUrlByShortHash(string shortHash)
+        public async Task<string?> GetUrlByShortHashAsync(string shortHash)
         {
             var query = @"SELECT original_url FROM url_shortener.urls_by_hash 
                 WHERE short_hash = ?";
@@ -45,17 +35,6 @@ namespace UrlShortener.Server.Repository
 
             var row = result.FirstOrDefault();
             return row?.GetValue<string>("original_url");
-        }
-
-        public async Task<string?> GetShortHashByOriginalUrlHash(string originalUrlHash)
-        {
-            var query = @"SELECT short_hash FROM url_shortener.urls_by_original_url 
-                WHERE original_url_hash = ?";
-            var preparedStatement = _session.Prepare(query);
-            var result = await _session.ExecuteAsync(preparedStatement.Bind(originalUrlHash));
-
-            var row = result.FirstOrDefault();
-            return row?.GetValue<string>("short_hash");
         }
     }
 }

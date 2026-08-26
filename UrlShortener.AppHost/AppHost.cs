@@ -1,5 +1,9 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
+var bloomFilter = builder.AddRedis("bloom-filter")
+    .WithDataVolume()
+    .WithModule(RedisModules.BloomFilter);
+
 var scylla = builder.AddContainer("scylla-node1", "scylladb/scylla", "latest")
     .WithArgs("--seeds=scylla-node1")
     .WithVolume("scylla_node1_data", "/var/lib/scylla")
@@ -17,7 +21,9 @@ var server = builder.AddProject<Projects.UrlShortener_Server>("server")
     .WithExternalHttpEndpoints()
     .WithEnvironment("ScyllaDB__Host", scylla.GetEndpoint("scylladb").Property(EndpointProperty.Host))
     .WithEnvironment("ScyllaDB__Port", scylla.GetEndpoint("scylladb").Property(EndpointProperty.Port))
-    .WaitFor(scylla);
+    .WaitFor(scylla)
+    .WithReference(bloomFilter)
+    .WaitFor(bloomFilter);
 
 var webfrontend = builder.AddViteApp("webfrontend", "../frontend")
     .WithReference(server)
