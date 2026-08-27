@@ -59,6 +59,19 @@ api.MapPost("shorten", async (IUrlManagerService urlManagerServices, string url)
 })
 .WithName("PostShorten");
 
+app.MapGet("/{shortHash}", async (IUrlManagerService urlManagerServices, string shortHash) =>
+{
+    var originalUrl = await urlManagerServices.GetOriginalUrlAsync(shortHash);
+    if (originalUrl is null)
+    {
+        return Results.NotFound();
+    }
+
+    //redirect 302 to original url
+    return Results.Redirect(originalUrl);
+})
+.WithName("GetExpand");
+
 app.MapDefaultEndpoints();
 
 app.UseFileServer();

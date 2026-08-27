@@ -42,8 +42,8 @@ function App() {
         throw new Error('Invalid response from API');
       }
 
-      const currentDomain = window.location.origin;
-      const generatedUrl = `${currentDomain}/${hash}`;
+      const target = import.meta.env.VITE_SERVER_HTTPS || import.meta.env.VITE_SERVER_HTTP;
+      const generatedUrl = `${target}/${hash}`;
 
       setShortUrl(generatedUrl);
     } catch (err) {
