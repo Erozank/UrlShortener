@@ -32,7 +32,7 @@ A URL shortener built with **scalability** in mind: it generates 7-character sho
 flowchart LR
     U[User] -->|browser| FE[Frontend<br/>React + Vite]
     FE -->|POST /api/shorten| API[API<br/>ASP.NET Core]
-    U -->|GET /{hash}| API
+    U -->|"GET /{hash}"| API
     API -->|BF.EXISTS / BF.ADD| R[(Redis<br/>Bloom filter)]
     API -->|INSERT / SELECT| S[(ScyllaDB<br/>url_shortener.urls_by_hash)]
     AH[Aspire AppHost] -. orchestrates .-> FE
